@@ -1,0 +1,2 @@
+{"type": "register", "id": "script:decision_queue", "location": "scripts/decision_queue.py", "measure_method": "月次の滞留件数と平均解消日数を見る", "next_review_date": "2026-02-01", "ts": "2026-01-05T10:00:00+09:00"}
+{"type": "judge", "id": "script:decision_queue", "verb": "使用", "harvest": "判断待ちが割り込みなく週次で捌けた", "harvest_none": false, "cost": "提示の手間は小さい", "cost_class": "1", "note": "", "next_review_date": "2026-03-01", "ts": "2026-01-20T10:00:00+09:00"}
