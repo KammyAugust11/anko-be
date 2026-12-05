@@ -1,0 +1,41 @@
+anko-be — attribution notices
+=============================
+
+Copyright (c) Anko & Kammy. This project is released under the MIT License
+(see LICENSE).
+
+Designs adapted from muse-agent-operations-kit
+-----------------------------------------------
+Three mechanisms in this repository adapt designs from
+"muse-agent-operations-kit" by Chisiki1 (MIT License):
+
+  https://github.com/Chisiki1/muse-agent-operations-kit
+
+The adapted designs are:
+
+  1. feedback_ledger.py — the feedback intake ledger: corrections stay
+     OPEN until disposed with the three-point set (the name of the
+     judgment point created / where it fires next / the next opportunity
+     to measure it), the defect-vs-preference category split, and the
+     automatic promotion of a repeated recurrence-key to a case.
+     (Kit §5.12, §4.1)
+
+  2. declaration_ledger.py — the declaration ledger: a statement that
+     implies a write closes only after the write itself and a read-back
+     verification, and a closed row whose write has vanished reopens.
+     (Kit §5.11)
+
+  3. mechanism_review.py — the mechanism effect review: the registration
+     gate (no mechanism is added without a measure method and a next
+     review date), the six judgment verbs and their canonical
+     definitions, the cost classes, and the rule that a judgment is
+     complete only when both harvest and cost are recorded.
+     (Kit §5.3, §5.9, §7)
+
+The six judgment verbs in mechanism_review.py are quoted from the kit's
+definitions (wording lightly adjusted); their single source of truth in
+this repository is that script's docstring, as the kit prescribes.
+
+Everything else in this repository — the philosophy, the principles, the
+return contract, and the remaining scripts — is original work by the
+authors.
