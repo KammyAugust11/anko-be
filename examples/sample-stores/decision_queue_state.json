@@ -1,0 +1,1 @@
+{"payload":{"items":[{"detail":"候補は紺と深緑。前回は紺だった","id":1,"queued_at":"2026-01-10T14:02:11+00:00","source":"nightly-job","title":"月次レポートの表紙の色を決める"},{"detail":"90日以上触っていない下書きが12件ある","id":2,"queued_at":"2026-01-11T09:30:00+00:00","source":"weekly-cleanup","title":"古い下書きフォルダを整理してよいか"}],"next_id":3},"version":3}
