@@ -36,6 +36,19 @@ The six judgment verbs in mechanism_review.py are quoted from the kit's
 definitions (wording lightly adjusted); their single source of truth in
 this repository is that script's docstring, as the kit prescribes.
 
+Design adopted in part from muse-file-management-system
+--------------------------------------------------------
+The workspace audit idea in scripts/workspace_audit.py (stray-file
+baseline check at the workspace root, and bidirectional verification of
+an asset registry against disk) is adopted in part from
+"muse-file-management-system" by sousOS-RS (MIT License):
+
+  https://github.com/sousOS-RS/muse-file-management-system
+
+Only the audit concept was taken; the implementation here is original,
+and the rest of that system (project-folder migration, chat-name/folder
+matching) was not adopted.
+
 Everything else in this repository — the philosophy, the principles, the
 return contract, and the remaining scripts — is original work by the
 authors.

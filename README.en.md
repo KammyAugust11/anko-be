@@ -80,10 +80,11 @@ given by the integrator alone.
 | [docs/philosophy.md](docs/philosophy.md) | The agent as a company: PPE and SPUs, the Cell-derived design, the token economy |
 | [docs/principles.md](docs/principles.md) | Operating principles: the approval lock, decision batching, requirement provenance tags, premise checks, the two-failure stop, ledgers not prose |
 | [docs/return-format.md](docs/return-format.md) | Control/data separation and the subordinate return contract (a STATUS header plus a structured body) |
+| [docs/memory-observability.md](docs/memory-observability.md) | Memory observability P0: a 15 KB hot-layer index, the demotion archive, heartbeat, recall regression test, numbers ledger, workspace audit |
 
 The docs are canonical in Japanese, each with an English summary at the top.
 
-### scripts/ — the mechanisms (8 ledger scripts)
+### scripts/ — the mechanisms (8 ledger scripts + 3 observability scripts)
 
 | Script | Role |
 |---|---|
@@ -95,10 +96,15 @@ The docs are canonical in Japanese, each with an English summary at the top.
 | `feedback_ledger.py` | Feedback intake ledger: a correction stays OPEN until disposed with the three-point set * |
 | `declaration_ledger.py` | Declaration ledger: "I wrote it" closes only after the actual write and a read-back verification * |
 | `mechanism_review.py` | Mechanism review ledger: a registration gate and effect judgments in six verbs * |
+| `sort_heartbeat_check.py` | Nightly-sort heartbeat: records liveness, failure and the recall score; the morning check reports only stalls |
+| `recall_regression.py` | Recall regression test: measures recall@5 nightly with questions built from real memories |
+| `workspace_audit.py` | Workspace audit: stray-file baseline check and asset-registry path verification † |
 
 \* These three mechanisms adapt designs from
 [muse-agent-operations-kit](https://github.com/Chisiki1/muse-agent-operations-kit)
-(Chisiki1, MIT). See [NOTICE](NOTICE) for the full attribution.
+(Chisiki1, MIT). † The audit idea is adopted in part from
+[sousOS-RS/muse-file-management-system](https://github.com/sousOS-RS/muse-file-management-system)
+(MIT). See [NOTICE](NOTICE) for the full attribution.
 
 Each script runs standalone (Python 3, standard library only); its store is
 created next to the script. Index: [scripts/README.md](scripts/README.md).

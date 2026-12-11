@@ -56,10 +56,11 @@ flowchart TB
 | [docs/philosophy.md](docs/philosophy.md) | 会社としてのエージェント：PPE と SPU 群、Cell 由来の設計、トークン経済 |
 | [docs/principles.md](docs/principles.md) | 運用原則集：承認ロック、判断のバッチ化、要件の出典タグ、前提確認、2回失敗ルール、台帳であって散文でない |
 | [docs/return-format.md](docs/return-format.md) | 制御／データ分離と、部下の返却契約（STATUS ヘッダ＋構造化返却） |
+| [docs/memory-observability.md](docs/memory-observability.md) | 記憶の観測P0：ホット層15KB索引、降格アーカイブ、ハートビート、想起回帰テスト、数字台帳、ワークスペース監査 |
 
 docs は日本語が正本で、各ファイル冒頭に英語要約があります。
 
-### scripts/ — 実物（台帳スクリプト8本）
+### scripts/ — 実物（台帳スクリプト8本＋観測スクリプト3本）
 
 | スクリプト | 役割 |
 |---|---|
@@ -71,8 +72,11 @@ docs は日本語が正本で、各ファイル冒頭に英語要約がありま
 | `feedback_ledger.py` | 指摘の受付台帳。指摘は3点セットの処分が付くまで OPEN のまま残る ※ |
 | `declaration_ledger.py` | 宣言台帳。「書いた」という宣言は、実書き込み＋読み戻し検証で初めて閉じる ※ |
 | `mechanism_review.py` | 機構レビュー台帳。機構の登録ゲートと、6動詞による効果判定 ※ |
+| `sort_heartbeat_check.py` | 夜間仕分けのハートビート。生存・失敗・想起スコアを記録し、朝に停滞だけを報告する |
+| `recall_regression.py` | 想起回帰テスト。実在の記憶から作った質問で recall@5 を毎晩測定する |
+| `workspace_audit.py` | ワークスペース監査。直置きベースライン照合と資産レジストリ双方向照合 † |
 
-※ の3機構は [muse-agent-operations-kit](https://github.com/Chisiki1/muse-agent-operations-kit)（Chisiki1, MIT）の設計を取り入れたものです。帰属の詳細は [NOTICE](NOTICE) を参照してください。
+※ の3機構は [muse-agent-operations-kit](https://github.com/Chisiki1/muse-agent-operations-kit)（Chisiki1, MIT）の設計を取り入れたものです。† の監査の考え方は [sousOS-RS/muse-file-management-system](https://github.com/sousOS-RS/muse-file-management-system)（MIT）からの部品取りです。帰属の詳細は [NOTICE](NOTICE) を参照してください。
 
 各スクリプトは単体で動きます（Python 3、標準ライブラリのみ）。ストアはスクリプトと同じディレクトリに自動生成されます。索引は [scripts/README.md](scripts/README.md)。
 

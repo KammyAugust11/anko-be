@@ -94,6 +94,38 @@ python3 be_metrics.py log --worker reviewer --task draft-review --verdict adopte
 python3 be_metrics.py summary
 ```
 
+## 観測系（記憶とワークスペースの健全性）
+
+背景と運用設計は [../docs/memory-observability.md](../docs/memory-observability.md) が正本です。
+
+### sort_heartbeat_check.py — 夜間仕分けのハートビート
+
+夜間仕分けジョブが毎回の最後に生存記録（ok / skipped / failed ＋想起スコア）を書き、朝側が鮮度を確認します。スキップした回も必ず書くのが要点です。
+
+```bash
+python3 sort_heartbeat_check.py write --status ok --recall-at-5 0.97
+python3 sort_heartbeat_check.py write --status skipped
+python3 sort_heartbeat_check.py check            # 36時間超・失敗なら終了コード1
+```
+
+### recall_regression.py — 想起回帰テスト
+
+実在の記憶から作った質問集で recall@5 を測定し、ベースラインと比較します。索引形式への依存はスクリプト冒頭に明示してあり、読み込み部だけ差し替えられます。
+
+```bash
+python3 recall_regression.py --index ~/workspace/memory-index/index.json \
+  --cases recall_regression_cases.json --verbose
+```
+
+### workspace_audit.py — ワークスペース監査 †
+
+ワークスペース直下の新規野良ファイルと、資産レジストリのパス実在を照合します。移動・削除はしません。
+
+```bash
+python3 workspace_audit.py --baseline   # 現状をベースラインに記録
+python3 workspace_audit.py              # 照合（問題があれば終了コード1）
+```
+
 ---
 
-※ feedback_ledger.py / declaration_ledger.py / mechanism_review.py の3機構は muse-agent-operations-kit（Chisiki1, MIT）の設計を取り入れています。帰属は [../NOTICE](../NOTICE) を参照。
+※ feedback_ledger.py / declaration_ledger.py / mechanism_review.py の3機構は muse-agent-operations-kit（Chisiki1, MIT）の設計を取り入れています。† workspace_audit.py の監査の考え方は sousOS-RS/muse-file-management-system（MIT）からの部品取りです。帰属は [../NOTICE](../NOTICE) を参照。
