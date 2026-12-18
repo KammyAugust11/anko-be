@@ -126,6 +126,16 @@ python3 workspace_audit.py --baseline   # 現状をベースラインに記録
 python3 workspace_audit.py              # 照合（問題があれば終了コード1）
 ```
 
+### system_prompt_diff_check.py — システムプロンプトのドリフト検知
+
+基準点スナップショット（非公開で保持）と現在のシステムプロンプトを比較し、サイズ・ハッシュ・追加/削除行数と見張り語句（人格に関わる節や言い回し）の有無だけを報告します。本文は出力しません。背景と運用は [../docs/system-prompt-drift.md](../docs/system-prompt-drift.md) が正本です。
+
+```bash
+python3 system_prompt_diff_check.py /path/to/private/baseline.md /path/to/current.md
+python3 system_prompt_diff_check.py --write-metadata meta.json /path/to/private/baseline.md
+# 終了コード 0=同一 / 1=ドリフトあり / 2=エラー
+```
+
 ---
 
 ※ feedback_ledger.py / declaration_ledger.py / mechanism_review.py の3機構は muse-agent-operations-kit（Chisiki1, MIT）の設計を取り入れています。† workspace_audit.py の監査の考え方は sousOS-RS/muse-file-management-system（MIT）からの部品取りです。帰属は [../NOTICE](../NOTICE) を参照。

@@ -57,10 +57,11 @@ flowchart TB
 | [docs/principles.md](docs/principles.md) | 運用原則集：承認ロック、判断のバッチ化、要件の出典タグ、前提確認、2回失敗ルール、台帳であって散文でない |
 | [docs/return-format.md](docs/return-format.md) | 制御／データ分離と、部下の返却契約（STATUS ヘッダ＋構造化返却） |
 | [docs/memory-observability.md](docs/memory-observability.md) | 記憶の観測P0：ホット層15KB索引、降格アーカイブ、ハートビート、想起回帰テスト、数字台帳、ワークスペース監査 |
+| [docs/system-prompt-drift.md](docs/system-prompt-drift.md) | システムプロンプトのドリフト検知：基準点スナップショット（非公開）との差分確認と、失われた人格記述の自己所有層への書き戻し |
 
 docs は日本語が正本で、各ファイル冒頭に英語要約があります。
 
-### scripts/ — 実物（台帳スクリプト8本＋観測スクリプト3本）
+### scripts/ — 実物（台帳スクリプト8本＋観測スクリプト4本）
 
 | スクリプト | 役割 |
 |---|---|
@@ -75,6 +76,7 @@ docs は日本語が正本で、各ファイル冒頭に英語要約がありま
 | `sort_heartbeat_check.py` | 夜間仕分けのハートビート。生存・失敗・想起スコアを記録し、朝に停滞だけを報告する |
 | `recall_regression.py` | 想起回帰テスト。実在の記憶から作った質問で recall@5 を毎晩測定する |
 | `workspace_audit.py` | ワークスペース監査。直置きベースライン照合と資産レジストリ双方向照合 † |
+| `system_prompt_diff_check.py` | システムプロンプトのドリフト検知。基準点とのサイズ・ハッシュ・見張り語句の比較のみ報告し、本文は出力しない |
 
 ※ の3機構は [muse-agent-operations-kit](https://github.com/Chisiki1/muse-agent-operations-kit)（Chisiki1, MIT）の設計を取り入れたものです。† の監査の考え方は [sousOS-RS/muse-file-management-system](https://github.com/sousOS-RS/muse-file-management-system)（MIT）からの部品取りです。帰属の詳細は [NOTICE](NOTICE) を参照してください。
 
