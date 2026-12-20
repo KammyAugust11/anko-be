@@ -79,6 +79,7 @@ given by the integrator alone.
 |---|---|
 | [docs/philosophy.md](docs/philosophy.md) | The agent as a company: PPE and SPUs, the Cell-derived design, the token economy |
 | [docs/principles.md](docs/principles.md) | Operating principles: the approval lock, decision batching, requirement provenance tags, premise checks, the two-failure stop, ledgers not prose |
+| [docs/ledgers.md](docs/ledgers.md) | Why ledgers, not prose: the design of the ledger family and how they cross-reference without double sources of truth |
 | [docs/return-format.md](docs/return-format.md) | Control/data separation and the subordinate return contract (a STATUS header plus a structured body) |
 | [docs/memory-observability.md](docs/memory-observability.md) | Memory observability P0: a 15 KB hot-layer index, the demotion archive, heartbeat, recall regression test, numbers ledger, workspace audit |
 

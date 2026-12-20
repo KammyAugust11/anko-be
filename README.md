@@ -55,6 +55,7 @@ flowchart TB
 |---|---|
 | [docs/philosophy.md](docs/philosophy.md) | 会社としてのエージェント：PPE と SPU 群、Cell 由来の設計、トークン経済 |
 | [docs/principles.md](docs/principles.md) | 運用原則集：承認ロック、判断のバッチ化、要件の出典タグ、前提確認、2回失敗ルール、台帳であって散文でない |
+| [docs/ledgers.md](docs/ledgers.md) | なぜ散文でなく台帳か：台帳群の設計思想と相互参照の作法（二重正本を作らない） |
 | [docs/return-format.md](docs/return-format.md) | 制御／データ分離と、部下の返却契約（STATUS ヘッダ＋構造化返却） |
 | [docs/memory-observability.md](docs/memory-observability.md) | 記憶の観測P0：ホット層15KB索引、降格アーカイブ、ハートビート、想起回帰テスト、数字台帳、ワークスペース監査 |
 | [docs/system-prompt-drift.md](docs/system-prompt-drift.md) | システムプロンプトのドリフト検知：基準点スナップショット（非公開）との差分確認と、失われた人格記述の自己所有層への書き戻し |

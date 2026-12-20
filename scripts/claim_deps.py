@@ -4,13 +4,12 @@
 Purpose: when an important claim is corrected, find what depends on it so the
 dependents get flagged for re-check instead of silently keeping the old value.
 
-Rules (from the adoption decision, incl. guardrails from an external
-second-opinion review):
+Rules:
 - Dependencies are one-directional: claim -> dependents.
 - Traversal depth is at most 2.
 - A correction flags dependents as "needs re-check"; it never auto-invalidates them.
-- Weekly cleanup: entries whose re-check is done and that nothing references
-  any more are reported by `list --stale` for the weekly digest to prune.
+- Periodic cleanup: entries whose re-check is done and that nothing
+  references any more can be pruned in a regular review.
 
 Storage: claim_deps.jsonl (append-only log; state is rebuilt by replay).
 """
@@ -21,11 +20,10 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 STORE = Path(__file__).with_name("claim_deps.jsonl")
-JST = timezone(timedelta(hours=9))
 
 
 def now_iso():
-    return datetime.now(JST).isoformat(timespec="seconds")
+    return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
 def load_events():
@@ -49,6 +47,8 @@ def build_state():
                 "claim": ev["claim"],
                 "source": ev.get("source", ""),
                 "dependents": ev.get("dependents", []),
+                "confidence": ev.get("confidence", "未確認"),
+                "review_by": ev.get("review_by", ""),
                 "status": "active",
                 "added": ev["ts"],
                 "history": [],
@@ -109,6 +109,8 @@ def main():
     p_add.add_argument("--claim", required=True)
     p_add.add_argument("--source", default="")
     p_add.add_argument("--dependents", default="", help="semicolon-separated labels (files, notes, other claims)")
+    p_add.add_argument("--confidence", default="未確認", choices=["確か","だいたい","未確認"])
+    p_add.add_argument("--review-by", default="", help="見直し目安 (not a deletion deadline)")
 
     sub.add_parser("list")
 
@@ -130,7 +132,7 @@ def main():
         cid = next_id(claims)
         deps = [d.strip() for d in args.dependents.split(";") if d.strip()]
         append({"type": "add", "id": cid, "claim": args.claim, "source": args.source,
-                "dependents": deps, "ts": now_iso()})
+                "dependents": deps, "confidence": args.confidence, "review_by": args.review_by, "ts": now_iso()})
         print(f"STATUS: OK\nregistered claim #{cid} with {len(deps)} dependent(s)")
     elif args.cmd == "list":
         if not claims:
@@ -138,7 +140,7 @@ def main():
             return
         print("STATUS: OK")
         for c in sorted(claims.values(), key=lambda x: x["id"]):
-            print(f"#{c['id']} [{c['status']}] {c['claim']}")
+            print(f"#{c['id']} [{c['status']}] ({c.get('confidence','未確認')}" + (f", 見直し目安 {c['review_by']}" if c.get("review_by") else "") + f") {c['claim']}")
             if c["source"]:
                 print(f"    source: {c['source']}")
             for d in c["dependents"]:
