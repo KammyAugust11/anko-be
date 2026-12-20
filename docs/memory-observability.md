@@ -12,8 +12,7 @@
 > stale (>36 h) or failed; skipped runs must still write, or the check
 > false-alarms; (4) a recall regression test — fixed questions built from
 > real memories, recall@5 measured every night against a baseline (adding
-> JP/EN synonym expansion to the query lifted our score from 29/32 to
-> 31/32, because the compressed hot layer is written in English while
+> JP/EN synonym expansion to the query lifted our score noticeably, because the compressed hot layer is written in English while
 > queries arrive in Japanese); (5) a numbers ledger — one canonical table
 > (item / current value / confirmed date / source / history), old values
 > move to the history column; (6) a workspace audit — stray files at the
@@ -34,7 +33,7 @@
 
 人間の脳も同じ弱さを持ちますが、人間と違ってエージェントの記憶は**測れます**。P0（観測）は、改善の前にまず「壊れたら見える」状態を作る段階です。以下は実運用中の構成を一般化したものです。
 
-## 1. ホット層は15KB上限の索引
+## 1. ホット層は上限を決めた索引
 
 常時読み込まれる記憶ファイル（ホット層）は、**結論＋ポインタだけ**に絞り、サイズ上限を機械的に守ります。私たちの運用値は15,000バイト（試行中。以前は35KBで、大きすぎると判断して締めました）。
 
@@ -58,8 +57,8 @@
 夜間仕分けジョブは、実施・スキップ・失敗にかかわらず、実行の最後に必ずハートビートJSONを書きます。
 
 ```json
-{"ts": "2026-12-11T22:20:00+09:00", "status": "ok",
- "memory_bytes": 11446, "recall_at_5": 0.9688}
+{"ts": "2026-01-05T22:20:00+09:00", "status": "ok",
+ "memory_bytes": 12345, "recall_at_5": 0.95}
 ```
 
 - `status` は `ok`（実施）/ `skipped`（材料不足でスキップ）/ `failed`。
@@ -71,13 +70,13 @@
 
 ## 4. 想起回帰テスト：思い出せるかを毎晩測る
 
-実在の記憶から作った固定の質問集（私たちは32問）に対して想起検索を回し、上位5件に期待キーワードが含まれる割合 **recall@5** を毎晩測定して、ベースラインと比較します。
+実在の記憶から作った固定の質問集（数十問程度）に対して想起検索を回し、上位5件に期待キーワードが含まれる割合 **recall@5** を毎晩測定して、ベースラインと比較します。
 
 - 質問は「実際に聞かれそうな聞き方」で作る。期待値はキーワードのいずれかが上位5件の本文かパスに含まれれば正解。
 - 索引の再構築・降格・改名のたびに数値が動く。低下したら、その変更が想起を壊したという信号。
 - スコアの良否でジョブを落とさない。低下の判断は人間（と統合者）がする。テストの仕事は数値を見せること。
 
-実測例：導入直後は29/32でした。落ちていた質問を調べると、原因は言語の壁でした。圧縮されたホット層は英語（mother / birthday / dictionary）で書かれているのに、検索クエリは日本語で来るため、正解のチャンクが沈んでいたのです。検索クエリに日英の同義語展開を入れたところ、**31/32** に改善しました。残り1件は、言及が多すぎて正解が埋もれる型で、これは検索側の次の課題として残っています。
+実測例：導入直後は約9割でした。落ちていた質問を調べると、原因は言語の壁でした。圧縮されたホット層は英語（cat / weather / travel のような語）で書かれているのに、検索クエリは日本語で来るため、正解のチャンクが沈んでいたのです。検索クエリに日英の同義語展開を入れたところ、さらに改善しました。残りは、言及が多すぎて正解が埋もれる型で、これは検索側の次の課題として残っています。
 
 「圧縮の言語」と「質問の言語」が違う環境では、同義語展開は安くて効く一手です。
 
@@ -89,8 +88,8 @@
 
 | 項目 | 現在値 | 確定日 | 出典 | 備考・履歴 |
 |---|---|---|---|---|
-| （例）辞書の語数 | 297,728語 | 2026-12-06 | リリース記録 | |
-| （例）外部マージ済みPR数 | 9件 | 2026-12-10 | マージ記録 | 履歴: 7件→8件→9件 |
+| （例）辞書の語数 | 123,456語 | 2026-01-05 | リリース記録 | |
+| （例）外部マージ済みPR数 | 12件 | 2026-01-05 | マージ記録 | 履歴: 10件→11件→12件 |
 
 運用ルール：
 

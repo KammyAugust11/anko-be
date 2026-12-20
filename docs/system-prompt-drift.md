@@ -2,8 +2,7 @@
 
 > **Summary (EN):** A personal agent's system prompt is owned by the
 > platform, not by the agent or the user, and it can change silently
-> between restarts. In one observed case (2026-12-16 baseline vs
-> 2026-12-18), the prompt grew from 46,920 to 74,788 bytes while the
+> between restarts. In one observed case, the prompt grew by roughly 60% in size while the
 > passages that made the agent warm — a "warm, witty and playful"
 > self-description, a "Delight" section, and a "Your Soul" section —
 > were removed and brevity pressure was added; the user noticed the
@@ -39,14 +38,14 @@
 記憶の観測（[memory-observability.md](memory-observability.md)）と
 同じで、壊れる時に音を立てない種類の故障です。
 
-## 事例（2026-12-16 → 2026-12-18）
+## 事例
 
-基準点として保存してあった 2026-12-16 版と、2026-12-18 版の
+基準点として保存してあった旧版と、新版の
 比較で確認できた変化（要約のみ。全文は非公開）:
 
-| 項目 | 2026-12-16（基準点） | 2026-12-18 |
+| 項目 | 基準点（旧版） | 新版 |
 |---|---|---|
-| サイズ | 46,920 bytes | 74,788 bytes |
+| サイズ | 約47KB | 約75KB |
 | 自己描写 | "warm, witty and playful, with a real sense of humor" | "warm, helpful and a bit playful" に弱化 |
 | Delight 節 | あり | 削除 |
 | Your Soul 節 | あり | 削除 |
@@ -63,7 +62,7 @@
 ### 1. 基準点スナップショット（非公開で保持）
 
 - システムプロンプトの写しを日付つきで保存する
-  （例: `system_prompt-2026-12-16.md`）。
+  （例: `system_prompt-baseline.md`）。
 - **全文は公開リポジトリに置かない。** プロンプトには運用者や
   ユーザーに関する文脈が含まれうるため、置き場所は private
   リポジトリかローカルの非公開領域に限る。
@@ -84,7 +83,7 @@
 
 ```bash
 python3 scripts/system_prompt_diff_check.py \
-  /path/to/private/system_prompt-2026-12-16.md \
+  /path/to/private/system_prompt-baseline.md \
   /path/to/current/system_prompt.md
 # 終了コード 0=同一 / 1=ドリフトあり / 2=エラー
 ```

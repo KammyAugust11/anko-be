@@ -16,7 +16,7 @@
   python3 sort_heartbeat_check.py [check] [--max-age-hours 36] [--path FILE]
 
   # 書き込み（夜間仕分け側。スキップした回も必ず書く）:
-  python3 sort_heartbeat_check.py write --status ok --memory-bytes 11446 --recall-at-5 0.97
+  python3 sort_heartbeat_check.py write --status ok --memory-bytes 12345 --recall-at-5 0.95
   python3 sort_heartbeat_check.py write --status skipped
   python3 sort_heartbeat_check.py write --status failed
 

@@ -28,7 +28,7 @@
 日英同義語展開:
   圧縮された記憶が英語、クエリが日本語、という環境では言語の壁で正解が
   沈む。SYNONYMS に自分の環境で頻出する対応を足すと効く（実測で
-  29/32 → 31/32 に改善した例がある）。
+  想起率が改善した例がある）。
 
 使い方:
   python3 recall_regression.py [--index FILE] [--cases FILE] [--baseline FILE]
@@ -56,9 +56,9 @@ NGRAM = 3
 
 # 日英同義語展開の例。自分の環境の頻出語に合わせて増やす。
 SYNONYMS = {
-    "母": ["mother"], "誕生日": ["birthday"], "辞書": ["dictionary"],
+    "猫": ["cat"], "天気": ["weather"], "旅行": ["travel"],
     "仕事": ["work"], "会社": ["company"], "家": ["home"],
-    "mother": ["母"], "birthday": ["誕生日"], "dictionary": ["辞書"],
+    "cat": ["猫"], "weather": ["天気"], "travel": ["旅行"],
 }
 
 
