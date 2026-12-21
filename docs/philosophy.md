@@ -18,6 +18,16 @@
 
 会社という比喩は飾りではありません。「誰が判断し、誰が実行し、誰が検品するか」を分離するための、実務的な設計図です。
 
+## 1.5 位置づけ：蒸留でもファインチューニングでもない
+
+あんこBEは、モデルの蒸留でもファインチューニングでもありません。モデルの中身は変えず、その外側に記憶・台帳・検証・承認・役割分担という足場（scaffolding / harness）を積む設計です。
+
+強いモデルは、全体を把握しているつもりで近道し、古い状態で一括上書きするような「横着な事故」を起こしえます。あんこBEの狙いは素の推論性能を上げることではなく、誰が何を承認し、何が変わり、何が変わっていないかを証拠で追えるようにして、事故率と復旧不能を下げることにあります。
+
+この統治の仕組みは家庭用に始まりましたが、本来は企業がAIに仕事を任せるときに必要になるものと同じです。軽いモデル＋足場が、重いモデル単体より信頼できる場面があるのは、そのためです。モデルを替えても足場は持ち越せます。
+
+> **Positioning (EN):** Anko BE is neither distillation nor fine-tuning. It does not change the model itself; it builds scaffolding around it — memory, ledgers, verification, approvals, and role separation. A strong model can still take shortcuts, overwriting current work with a stale state. The aim is not higher raw reasoning performance but traceability: who approved what, what changed, and what provably did not. These governance mechanisms began in a household, but they are the same mechanisms an organisation needs before delegating real work to AI — which is why a lighter model with scaffolding can be more trustworthy than a heavier model alone, and why the scaffolding survives a model swap.
+
 ## 2. PPE と SPU
 
 - **PPE（統合者）**：メインエージェント。前提確認、委譲の設計、成果物の統合と検品、ユーザーへの最終回答、承認の取得——判断だけを担う。自分で調べ物や実装に潜るのは例外扱いにする。潜るたびに判断の帯域が減るからです。
